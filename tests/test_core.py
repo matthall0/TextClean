@@ -12,3 +12,5 @@ def test_unify_dashes():
 def test_clean_all():
     s = "  “foo”\n—  bar  "
     assert clean(s) == '"foo" - bar'
+    # control chars removed
+    assert clean("a\x00b\x1fc") == "a b c".replace(" ", " ").replace("  ", " ")
