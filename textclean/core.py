@@ -40,3 +40,8 @@ def clean(s: str) -> str:
     s = unify_dashes(s)
     s = normalize_whitespace(s)
     return s
+
+
+def strip_urls(s: str) -> str:
+    """Remove simple http/https URLs; basic heuristic for notes."""
+    return re.sub(r"https?://\S+", "", s)
